@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1,
+        "title": "基本的な会話",
+        "theme": "シーケンス図",
+        "uml": "@startuml\nAlice -> Bob: Hello\nBob --> Alice: Hi\n@enduml"
+    },
+    {
+        "id": 2,
+        "title": "分岐の表現",
+        "theme": "シーケンス図",
+        "uml": "@startuml\nAlice -> Bob: Login request\nalt Success\n    Bob --> Alice: Welcome\nelse Failure\n    Bob --> Alice: Error\nend\n@enduml"
+    },
+    {
+        "id": 3,
+        "title": "クラスの関係",
+        "theme": "クラス図",
+        "uml": "@startuml\nclass User {\n    +name: String\n    +login(): void\n}\n\nclass Order {\n    +id: int\n    +total: double\n}\n\nUser \"1\" -- \"0..*\" Order\n@enduml"
+    },
+    {
+        "id": 4,
+        "title": "処理の流れ",
+        "theme": "アクティビティ図",
+        "uml": "@startuml\nstart\n:ユーザー情報を入力;\nif (入力は正しい？) then (はい)\n    :登録処理;\nelse (いいえ)\n    :エラーを表示;\nendif\nstop\n@enduml"
+    },
+    {
+        "id": 5,
+        "title": "ライフラインの活性化",
+        "theme": "シーケンス図",
+        "uml": "@startuml\nautoactivate on\nalice -> bob : hello\nbob -> bob : self call\nbill -> bob #005500 : hello from thread 2\nbob -> george ** : create\nreturn done in thread 2\nreturn rc\nbob -> george !! : delete\nreturn success\n@enduml"
+    },
+    {
+        "id": 6,
+        "title": "継承関係",
+        "theme": "クラス図",
+        "uml": "@startuml\nclass Animal\nclass Dog\nclass Cat\nAnimal <|-- Dog\nAnimal <|-- Cat\n@enduml"
+    },
+    {
+        "id": 7,
+        "title": "ログイン処理",
+        "theme": "アクティビティ図",
+        "uml": "@startuml\nstart\n:メールアドレスを入力;\n:パスワードを入力;\nif (認証成功？) then (はい)\n    :ホーム画面を表示;\nelse (いいえ)\n    :エラーメッセージを表示;\nendif\nstop\n@enduml"
+    },
+    {
+        "id": 8,
+        "title": "注文処理",
+        "theme": "シーケンス図",
+        "uml": "@startuml\nCustomer -> Shop: Place order\nShop -> Payment: Request payment\nPayment --> Shop: Payment completed\nShop --> Customer: Order confirmed\n@enduml"
+    },
+    {
+        "id": 9,
+        "title": "ユーザー状態",
+        "theme": "状態図",
+        "uml": "@startuml\n[*] --> LoggedOut\nLoggedOut --> LoggedIn : login\nLoggedIn --> LoggedOut : logout\nLoggedIn --> Locked : failed attempts\nLocked --> LoggedOut : unlock\n@enduml"
+    },
+    {
+        "id": 10,
+        "title": "システム構成",
+        "theme": "コンポーネント図",
+        "uml": "@startuml\ncomponent Browser\ncomponent WebServer\ncomponent Database\nBrowser --> WebServer\nWebServer --> Database\n@enduml"
+    },
+    {
+        "id": 11,
+        "title": "商品とカテゴリ",
+        "theme": "クラス図",
+        "uml": "@startuml\nclass Product {\n    +name: String\n    +price: double\n}\nclass Category {\n    +name: String\n}\nCategory \"1\" -- \"0..*\" Product\n@enduml"
+    },
+    {
+        "id": 12,
+        "title": "会員登録",
+        "theme": "シーケンス図",
+        "uml": "@startuml\nUser -> WebApp: Submit registration\nWebApp -> Database: Save user\nDatabase --> WebApp: Saved\nWebApp --> User: Registration completed\n@enduml"
+    },
+    {
+        "id": 13,
+        "title": "ファイルアップロード",
+        "theme": "アクティビティ図",
+        "uml": "@startuml\nstart\n:ファイルを選択;\nif (形式は正しい？) then (はい)\n    :サーバへ送信;\n    :保存する;\nelse (いいえ)\n    :エラーを表示;\nendif\nstop\n@enduml"
+    },
+    {
+        "id": 14,
+        "title": "チケット状態",
+        "theme": "状態図",
+        "uml": "@startuml\n[*] --> Open\nOpen --> InProgress : assign\nInProgress --> Resolved : resolve\nResolved --> Closed : close\nResolved --> Open : reopen\n@enduml"
+    },
+    {
+        "id": 15,
+        "title": "デプロイ構成",
+        "theme": "デプロイメント図",
+        "uml": "@startuml\nnode Client\nnode WebServer\nnode DatabaseServer\nClient --> WebServer\nWebServer --> DatabaseServer\n@enduml"
+    },
+    {
+        "id": 16,
+        "title": "通知処理",
+        "theme": "シーケンス図",
+        "uml": "@startuml\nApplication -> NotificationService: Send message\nNotificationService -> EmailServer: Deliver email\nEmailServer --> NotificationService: Accepted\nNotificationService --> Application: Completed\n@enduml"
+    },
+    {
+        "id": 17,
+        "title": "社員と部署",
+        "theme": "クラス図",
+        "uml": "@startuml\nclass Employee {\n    +name: String\n}\nclass Department {\n    +name: String\n}\nDepartment \"1\" o-- \"0..*\" Employee\n@enduml"
+    },
+    {
+        "id": 18,
+        "title": "購入フロー",
+        "theme": "アクティビティ図",
+        "uml": "@startuml\nstart\n:商品をカートに入れる;\n:注文内容を確認;\n:支払いを行う;\nif (支払い成功？) then (はい)\n    :購入完了;\nelse (いいえ)\n    :支払いエラー;\nendif\nstop\n@enduml"
+    },
+    {
+        "id": 19,
+        "title": "予約状態",
+        "theme": "状態図",
+        "uml": "@startuml\n[*] --> Pending\nPending --> Confirmed : approve\nPending --> Cancelled : cancel\nConfirmed --> Completed : finish\nConfirmed --> Cancelled : cancel\n@enduml"
+    },
+    {
+        "id": 20,
+        "title": "マインドマップ",
+        "theme": "マインドマップ",
+        "uml": "@startmindmap\n* Web Development\n** Frontend\n*** HTML\n*** CSS\n*** JavaScript\n** Backend\n*** PHP\n*** Java\n** Database\n*** MySQL\n@endmindmap"
+    }
+]
